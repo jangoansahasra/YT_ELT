@@ -1,0 +1,29 @@
+[2026-12-04T17:54:49.613+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-12-04T17:54:49.641+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: data_quality.soda_test_staging manual__2026-12-04T17:54:47.788954+00:00 [queued]>
+[2026-12-04T17:54:49.651+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: data_quality.soda_test_staging manual__2026-12-04T17:54:47.788954+00:00 [queued]>
+[2026-12-04T17:54:49.651+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-12-04T17:54:49.667+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): soda_test_staging> on 2026-12-04 17:54:47.788954+00:00
+[2026-12-04T17:54:49.672+0000] {standard_task_runner.py:63} INFO - Started process 4389 to run task
+[2026-12-04T17:54:49.676+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'data_quality', 'soda_test_staging', 'manual__2026-12-04T17:54:47.788954+00:00', '--job-id', '54', '--raw', '--subdir', 'DAGS_FOLDER/main.py', '--cfg-path', '/tmp/tmptheetgv0']
+[2026-12-04T17:54:49.677+0000] {standard_task_runner.py:91} INFO - Job 54: Subtask soda_test_staging
+[2026-12-04T17:54:49.746+0000] {task_command.py:426} INFO - Running <TaskInstance: data_quality.soda_test_staging manual__2026-12-04T17:54:47.788954+00:00 [running]> on host 8c82bf091515
+[2026-12-04T17:54:49.859+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='data@engineers.com' AIRFLOW_CTX_DAG_OWNER='dataengineers' AIRFLOW_CTX_DAG_ID='data_quality' AIRFLOW_CTX_TASK_ID='soda_test_staging' AIRFLOW_CTX_EXECUTION_DATE='2026-12-04T17:54:47.788954+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-04T17:54:47.788954+00:00'
+[2026-12-04T17:54:49.861+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-04T17:54:49.863+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-04T17:54:49.865+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'soda scan -d pg_datasource -c /opt/airflow/include/soda/configuration.yml -v SCHEMA=staging /opt/airflow/include/soda/checks.yml']
+[2026-12-04T17:54:49.875+0000] {subprocess.py:86} INFO - Output:
+[2026-12-04T17:54:51.248+0000] {subprocess.py:93} INFO - [17:54:51] Soda Core 3.3.14
+[2026-12-04T17:54:51.346+0000] {subprocess.py:93} INFO - [17:54:51] Scan summary:
+[2026-12-04T17:54:51.347+0000] {subprocess.py:93} INFO - [17:54:51] 4/4 checks PASSED:
+[2026-12-04T17:54:51.347+0000] {subprocess.py:93} INFO - [17:54:51]     yt_api in pg_datasource
+[2026-12-04T17:54:51.347+0000] {subprocess.py:93} INFO - [17:54:51]       Check for Like_Count greater than Video_Views [PASSED]
+[2026-12-04T17:54:51.347+0000] {subprocess.py:93} INFO - [17:54:51]       Check for Comments_Count greater than Video_Views [PASSED]
+[2026-12-04T17:54:51.348+0000] {subprocess.py:93} INFO - [17:54:51]       missing_count("Video_ID") = 0 [PASSED]
+[2026-12-04T17:54:51.349+0000] {subprocess.py:93} INFO - [17:54:51]       duplicate_count("Video_ID") = 0 [PASSED]
+[2026-12-04T17:54:51.349+0000] {subprocess.py:93} INFO - [17:54:51] All is good. No failures. No warnings. No errors.
+[2026-12-04T17:54:51.987+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-04T17:54:51.988+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-04T17:54:52.025+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=data_quality, task_id=soda_test_staging, run_id=manual__2026-12-04T17:54:47.788954+00:00, execution_date=20261204T175447, start_date=20261204T175449, end_date=20261204T175452
+[2026-12-04T17:54:52.053+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-12-04T17:54:52.078+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-04T17:54:52.081+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
